@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ane ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:radial-gradient(circle at top,#2b0033,#000);
+color:white;
+text-align:center;
+overflow-x:hidden;
+overflow-y:hidden;
+}
+
+/* Pages */
+.page{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:1s;
+z-index:1;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+z-index:-1;
+}
+
+.show{
+opacity:1;
+z-index:10;
+}
+
+/* Buttons */
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4d88;
+color:white;
+font-size:18px;
+margin:10px;
+cursor:pointer;
+}
+
+/* Input */
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+margin-top:10px;
+text-align:center;
+}
+
+/* Photo1 */
+.photo1{
+width:75%;
+max-width:300px;
+border-radius:25px;
+border:6px solid pink;
+box-shadow:0 0 40px hotpink;
+}
+
+/* Slideshow */
+.slide{
+position:absolute;
+width:80%;
+max-width:320px;
+height:60vh;
+object-fit:cover;
+border-radius:20px;
+opacity:0;
+transition:2s;
+box-shadow:0 0 40px rgba(255,105,180,0.4);
+}
+
+/* Glow */
+.glow{
+position:absolute;
+bottom:30px;
+font-size:26px;
+color:#ff9edb;
+text-shadow:
+0 0 10px #ff9edb,
+0 0 20px #ff9edb,
+0 0 40px hotpink;
+animation:glow 2s infinite alternate;
+opacity:0;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #ff9edb; }
+to{ text-shadow:0 0 40px hotpink; }
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);opacity:1;}
+to{transform:translateY(-10vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- Puzzle -->
+<div id="puzzle" class="page show">
+<h2>💫 A little puzzle...</h2>
+<p>The big day… the day this angel was born 👼</p>
+<p>
+The day when this angel was born 👼  
+The day the world unknowingly got my favourite person ✨
+</p>
+<p>(Format: MM-DD)</p>
+<input type="text" id="answer" placeholder="Example: 01-25">
+<br>
+<button onclick="checkPuzzle()">Unlock</button>
+<p id="error"></p>
+</div>
+
+<!-- Page 2 -->
+<div id="proposal" class="page hidden">
+
+<h2>A 🥺❤️</h2>
+
+<p style="max-width:300px;">
+“The world didn’t just gain a person that day…  
+it gained someone my soul would one day recognise.
+I have found the one whom my soul loves.”
+</p>
+
+<p style="opacity:0.6;">
+— Song of Solomon 3:4
+</p>
+
+<br>
+
+<p>Well... I already know the answer 😌</p>
+<p>but love deserves to be asked again 💕and since it's Valentine's… and my first website proposal…</p>
+<p>Let's do it again 💖</p>
+
+<h3>Will you be mine?</h3>
+
+<button id="yesBtn" onclick="yes()">Yes ❤️</button>
+<button id="noBtn" onclick="no()">No</button>
+
+</div>
+
+<!-- Photo1 -->
+<div id="photo1" class="page hidden">
+
+<img src="photo1.jpeg" class="photo1">
+
+<p style="margin-top:15px;font-size:20px;">
+My world ❤️
+</p>
+
+</div>
+
+<!-- Slideshow -->
+<div id="slideshow" class="page hidden" style="position:relative;">
+
+<img src="photo2.jpeg" class="slide" id="s2">
+<img src="photo3.jpeg" class="slide" id="s3">
+<img src="photo4.jpeg" class="slide" id="s4">
+<img src="photo5.jpeg" class="slide" id="s5">
+<img src="photo6.jpeg" class="slide" id="s6">
+<img src="photo7.jpeg" class="slide" id="s7">
+<img src="photo8.jpeg" class="slide" id="s8">
+<img src="photo9.jpeg" class="slide" id="s9">
+<img src="photo10.jpeg" class="slide" id="s10">
+<img src="photo11.jpeg" class="slide" id="s11">
+
+<div class="glow" id="loveText">
+I love you Ane forever and ever and always ✨
+</div>
+
+</div>
+
+<script>
+
+function checkPuzzle(){
+let ans=document.getElementById("answer").value;
+if(ans=="12-11"){
+document.getElementById("puzzle").classList="page hidden";
+document.getElementById("proposal").classList="page show";
+let m=document.getElementById("music");
+m.play().catch(()=>{});
+}
+else{
+document.getElementById("error").innerHTML="How could you forget that 🥺";
+}
+}
+
+let size=18;
+function no(){
+size+=8;
+document.getElementById("yesBtn").style.fontSize=size+"px";
+
+let noBtn=document.getElementById("noBtn");
+noBtn.style.position="absolute";
+noBtn.style.top=Math.random()*80+"%";
+noBtn.style.left=Math.random()*80+"%";
+}
+
+function yes(){
+document.getElementById("proposal").classList="page hidden";
+document.getElementById("photo1").classList="page show";
+
+setTimeout(()=>{
+document.getElementById("photo1").classList="page hidden";
+document.getElementById("slideshow").classList="page show";
+startSlides();
+hearts();
+},4000);
+}
+
+let current=2;
+function startSlides(){
+setInterval(()=>{
+document.querySelectorAll(".slide").forEach(s=>s.style.opacity=0);
+document.getElementById("s"+current).style.opacity=1;
+
+if(current==2){
+document.getElementById("loveText").style.opacity=1;
+}
+
+current++;
+if(current>11) current=2;
+},4000);
+}
+
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},400);
+}
+
+</script>
+
+</body>
+</html>
